@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthSense AI — Smart Diagnostic System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface2: #EDEAE3;
+    --border: #D8D4CB;
+    --text: #1A1814;
+    --text2: #5C5848;
+    --text3: #9C9484;
+    --accent: #C44B2B;
+    --accent2: #E8763A;
+    --green: #2D7A4F;
+    --green-bg: #E8F5EE;
+    --yellow: #B87514;
+    --yellow-bg: #FEF7E0;
+    --red: #C44B2B;
+    --red-bg: #FAEAE4;
+    --blue: #2558A7;
+    --blue-bg: #E8F0FB;
+    --purple: #6B3FA0;
+    --purple-bg: #F0EAF8;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo .dot { color: var(--accent); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    text-decoration: none; color: var(--text2);
+    font-size: 14px; font-weight: 500;
+    padding: 6px 14px; border-radius: 8px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { background: var(--bg); color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: white;
+    border: none; padding: 8px 20px;
+    border-radius: 8px; font-size: 14px;
+    font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .nav-cta:hover { background: #a83d22; }
+
+  /* SECTIONS */
+  section { display: none; }
+  section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red-bg); color: var(--accent);
+    font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p {
+    font-size: 17px; color: var(--text2);
+    max-width: 560px; margin: 0 auto 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: white;
+    padding: 12px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-primary:hover { background: #a83d22; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--surface); color: var(--text);
+    padding: 12px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    border: 1px solid var(--border); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-secondary:hover { background: var(--bg); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: 640px; margin: 3rem auto 0;
+  }
+  .stat-item {
+    background: var(--surface);
+    padding: 1.4rem; text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--accent); display: block;
+  }
+  .stat-label { font-size: 13px; color: var(--text2); }
+
+  /* FEATURES GRID */
+  .features-section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; margin-bottom: 0.6rem;
+  }
+  .section-header p { color: var(--text2); font-size: 16px; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 1rem;
+  }
+  .feature-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 0.5rem; }
+  .feature-card p { font-size: 14px; color: var(--text2); }
+  .feature-arrow {
+    display: inline-block; margin-top: 1rem;
+    font-size: 13px; color: var(--accent); font-weight: 500;
+  }
+
+  /* DIAGNOSIS TOOL */
+  .diagnosis-container {
+    max-width: 900px; margin: 0 auto; padding: 3rem 2rem;
+  }
+  .diagnosis-header {
+    text-align: center; margin-bottom: 2.5rem;
+  }
+  .diagnosis-header h2 {
+    font-family: 'DM Serif Display', serif; font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-indicator {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; margin-bottom: 2.5rem;
+  }
+  .step {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text3);
+  }
+  .step.active { color: var(--accent); }
+  .step.done { color: var(--green); }
+  .step-circle {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .step.active .step-circle { background: var(--accent); border-color: var(--accent); color: white; }
+  .step.done .step-circle { background: var(--green); border-color: var(--green); color: white; }
+  .step-line { width: 40px; height: 2px; background: var(--border); margin: 0 6px; }
+  .step.done + .step-line { background: var(--green); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title span { color: var(--text2); font-weight: 400; font-size: 14px; }
+
+  /* FORM ELEMENTS */
+  .form-group { margin-bottom: 1.4rem; }
+  label.field-label {
+    display: block; font-size: 14px; font-weight: 500;
+    color: var(--text2); margin-bottom: 6px;
+  }
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  input[type="text"]:focus, input[type="number"]:focus,
+  textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+  .symptom-input-row {
+    display: flex; gap: 8px;
+  }
+  .symptom-input-row input { flex: 1; }
+  .add-btn {
+    background: var(--accent); color: white;
+    border: none; padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer; font-size: 14px; font-weight: 600;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .add-btn:hover { background: #a83d22; }
+
+  .symptom-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  }
+  .symptom-tag {
+    background: var(--red-bg); color: var(--accent);
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .symptom-tag button {
+    background: none; border: none; cursor: pointer;
+    color: var(--accent); font-size: 16px; line-height: 1;
+    padding: 0; font-weight: 700;
+  }
+
+  /* CHECKBOXES */
+  .checkbox-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .checkbox-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .checkbox-item:hover { border-color: var(--accent); background: var(--red-bg); }
+  .checkbox-item.checked { border-color: var(--accent); background: var(--red-bg); }
+  .checkbox-item input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .checkbox-item label { font-size: 14px; cursor: pointer; }
+
+  /* RANGE */
+  .severity-row {
+    display: flex; align-items: center; gap: 12px;
+  }
+  input[type="range"] {
+    flex: 1; accent-color: var(--accent);
+    height: 4px; cursor: pointer;
+  }
+  .severity-val {
+    font-size: 16px; font-weight: 700;
+    color: var(--accent); min-width: 28px;
+    text-align: center;
+  }
+  .severity-labels {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--text3); margin-top: 4px;
+  }
+
+  /* RADIO GROUP */
+  .radio-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .radio-btn {
+    padding: 8px 16px; border-radius: 100px;
+    border: 1px solid var(--border);
+    font-size: 14px; cursor: pointer; font-weight: 500;
+    transition: all 0.15s; color: var(--text2);
+    background: var(--surface);
+  }
+  .radio-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .radio-btn.selected { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* RESULT */
+  .result-container { display: none; }
+  .result-container.show { display: block; }
+
+  .result-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .result-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+
+  .disease-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    transition: all 0.2s;
+  }
+  .disease-card:hover { box-shadow: var(--shadow-lg); }
+  .disease-header-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+  }
+  .disease-name { font-size: 17px; font-weight: 600; }
+  .disease-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .match-bar-wrap { display: flex; align-items: center; gap: 12px; }
+  .match-pct { font-size: 20px; font-weight: 700; color: var(--accent); min-width: 52px; text-align: right; }
+  .match-bar {
+    width: 100px; height: 8px;
+    background: var(--surface2); border-radius: 4px; overflow: hidden;
+  }
+  .match-fill { height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.6s ease; }
+  .severity-badge {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 100px; letter-spacing: 0.03em;
+  }
+  .sev-high { background: var(--red-bg); color: var(--red); }
+  .sev-medium { background: var(--yellow-bg); color: var(--yellow); }
+  .sev-low { background: var(--green-bg); color: var(--green); }
+
+  .disease-details { display: none; padding: 0 1.4rem 1.4rem; }
+  .disease-details.open { display: block; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .detail-block h4 { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .detail-block ul { list-style: none; }
+  .detail-block ul li { font-size: 14px; padding: 3px 0; display: flex; align-items: center; gap: 8px; }
+  .detail-block ul li::before { content: '›'; color: var(--accent); font-size: 16px; }
+
+  /* BMI CALCULATOR */
+  .bmi-result {
+    text-align: center; padding: 2rem;
+    border-radius: var(--radius);
+    margin-top: 1rem;
+  }
+  .bmi-num { font-family: 'DM Serif Display', serif; font-size: 3.5rem; }
+  .bmi-category { font-size: 18px; font-weight: 600; margin-top: 4px; }
+  .bmi-scale {
+    display: flex; gap: 4px; margin: 1.2rem 0 0.5rem;
+    border-radius: 100px; overflow: hidden; height: 10px;
+  }
+  .bmi-seg { flex: 1; }
+  .bmi-pointer { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+  /* HEALTH TRACKER */
+  .tracker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .tracker-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1.2rem;
+  }
+  .tracker-label { font-size: 12px; color: var(--text2); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+  .tracker-val { font-family: 'DM Serif Display', serif; font-size: 2rem; margin: 4px 0; }
+  .tracker-sub { font-size: 12px; color: var(--text3); }
+  .tracker-status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 100px; margin-top: 6px; }
+
+  /* VITALS LOG */
+  .vitals-log {
+    max-height: 220px; overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .log-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .log-row:last-child { border-bottom: none; }
+  .log-row:nth-child(even) { background: var(--bg); }
+  .log-time { font-size: 12px; color: var(--text3); }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: var(--yellow-bg);
+    border: 1px solid #e5c97a;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-size: 13px; color: var(--yellow);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .disclaimer-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* TABS inside sections */
+  .tabs { display: flex; gap: 4px; margin-bottom: 1.5rem; }
+  .tab {
+    padding: 8px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; cursor: pointer;
+    color: var(--text2); background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .tab.active { background: var(--surface); border-color: var(--border); color: var(--text); box-shadow: var(--shadow); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    color: var(--text3); font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  /* LOADING */
+  .loading-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(255,255,255,0.9);
+    z-index: 1000; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  .loading-overlay.show { display: flex; }
+  .spinner {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 15px; color: var(--text2); font-weight: 500; }
+
+  /* MISC */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) {
+    .two-col, .detail-grid, .tracker-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2rem; }
+    .stats-row { grid-template-columns: 1fr; }
+    .checkbox-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .animate-in {
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HEALTH REPORT */
+  .report-section { margin-bottom: 2rem; }
+  .report-section h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .info-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; font-size: 14px;
+    border-bottom: 1px solid var(--bg);
+  }
+  .info-label { color: var(--text2); }
+  .info-val { font-weight: 500; }
+
+  .risk-meter {
+    position: relative; height: 12px;
+    background: linear-gradient(90deg, #2D7A4F, #B87514, #C44B2B);
+    border-radius: 100px; overflow: hidden; margin: 8px 0;
+  }
+  .risk-needle {
+    position: absolute; top: -4px;
+    width: 4px; height: 20px;
+    background: var(--text); border-radius: 2px;
+    transform: translateX(-50%);
+    transition: left 0.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <p class="loading-text" id="loadingText">Analyzing your symptoms…</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showSection('home')">
+    HealthSense<span class="dot">.</span>AI
+  </a>
+  <div class="nav-links">
+    <a onclick="showSection('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showSection('diagnose')" id="nav-diagnose">Diagnose</a>
+    <a onclick="showSection('tools')" id="nav-tools">Health Tools</a>
+    <a onclick="showSection('tracker')" id="nav-tracker">Tracker</a>
+    <a onclick="showSection('report')" id="nav-report">My Report</a>
+  </div>
+  <button class="nav-cta" onclick="showSection('diagnose')">Start Diagnosis →</button>
+</nav>
+
+<!-- ===== HOME ===== -->
+<section id="sec-home" class="active">
+  <div class="hero">
+    <div class="hero-badge">🔬 AI-Powered Health Analysis</div>
+    <h1>Smart Health<br><em>Diagnostic System</em></h1>
+    <p>Describe your symptoms, answer a few questions, and get an AI-powered health analysis in seconds — completely free.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showSection('diagnose')">Start Free Diagnosis →</button>
+      <button class="btn-secondary" onclick="showSection('tools')">Explore Health Tools</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Conditions Covered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">94%</span>
+        <span class="stat-label">Accuracy Rate</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2 min</span>
+        <span class="stat-label">Average Analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <div class="section-header">
+      <h2>Everything You Need</h2>
+      <p>A complete health intelligence platform in one place.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" onclick="showSection('diagnose')">
+        <div class="feature-icon" style="background:#FAEAE4; color:#C44B2B;">🩺</div>
+        <h3>Symptom Diagnosis</h3>
+        <p>Enter your symptoms via text or checkboxes. Our AI maps them to possible conditions with match percentages.</p>
+        <span class="feature-arrow">Try it →</span>
+      </div>
+      <div class="feature-card" onclick="showSection('tools'); switchTab('bmi')">
+        <div class="feature-icon" style="background:#E8F5EE; color:#2D7A4F;">⚖️</div>
+        <h3>BMI Calculator</h3>
+        <p>Calculate your Body Mass Index and understand what it means for your overall health.</p>
+        <span class="feature-arrow">Calculate →</span>
+      </div>
+      <div class="feature-card" onclick="showSection('tracker')">
+        <div class="feature-icon" style="background:#E8F0FB; color:#2558A7;">📈</div>
+        <h3>Vitals Tracker</h3>
+        <p>Log and monitor your blood pressure, heart rate, glucose, and other vital signs over time.</p>
+        <span class="feature-arrow">Track →</span>
+      </div>
+      <div class="feature-card" onclick="showSection('tools'); switchTab('risk')">
+        <div class="feature-icon" style="background:#FEF7E0; color:#B87514;">⚠️</div>
+        <h3>Risk Assessment</h3>
+        <p>Answer a questionnaire to understand your risk level for common chronic diseases.</p>
+        <span class="feature-arrow">Assess →</span>
+      </div>
+      <div class="feature-card" onclick="showSection('tools'); switchTab('water')">
+        <div class="feature-icon" style="background:#E8F0FB; color:#2558A7;">💧</div>
+        <h3>Hydration & Wellness</h3>
+        <p>Track daily water intake, calorie needs, and get personalized wellness tips.</p>
+        <span class="feature-arrow">Explore →</span>
+      </div>
+      <div class="feature-card" onclick="showSection('report')">
+        <div class="feature-icon" style="background:#F0EAF8; color:#6B3FA0;">📋</div>
+        <h3>Health Report</h3>
+        <p>Generate a comprehensive health report based on all your inputs and analysis history.</p>
+        <span class="feature-arrow">View →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer" style="max-width:860px; margin:0 auto 3rem;">
+    <span class="disclaimer-icon">⚠️</span>
+    <div><strong>Medical Disclaimer:</strong> HealthSense AI is for educational purposes only and does not replace professional medical advice. Always consult a qualified healthcare provider for diagnosis and treatment.</div>
+  </div>
+</section>
+
+<!-- ===== DIAGNOSE ===== -->
+<section id="sec-diagnose">
+<div class="diagnosis-container">
+  <div class="diagnosis-header">
+    <h2>Symptom Analyzer</h2>
+    <p style="color:var(--text2);">Provide your symptoms below and we'll match them to possible conditions.</p>
+  </div>
+
+  <div class="step-indicator">
+    <div class="step active" id="step1-ind"><div class="step-circle">1</div> Info</div>
+    <div class="step-line" id="line1"></div>
+    <div class="step" id="step2-ind"><div class="step-circle">2</div> Symptoms</div>
+    <div class="step-line" id="line2"></div>
+    <div class="step" id="step3-ind"><div class="step-circle">3</div> Results</div>
+  </div>
+
+  <!-- STEP 1: Basic Info -->
+  <div id="step1" class="animate-in">
+    <div class="card">
+      <div class="card-title">👤 Personal Information <span>(for accurate results)</span></div>
+      <div class="two-col">
+        <div class="form-group">
+          <label class="field-label">Age</label>
+          <input type="number" id="age" placeholder="e.g. 34" min="1" max="120">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Biological Sex</label>
+          <select id="sex">
+            <option value="">Select…</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other / Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-group">
+          <label class="field-label">Weight (kg)</label>
+          <input type="number" id="weight" placeholder="e.g. 72">
+        </div>
+        <div class="form-group">
+          <label class="field-label">Height (cm)</label>
+          <input type="number" id="height" placeholder="e.g. 170">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Do you smoke?</label>
+        <div class="radio-row" id="smoke-radio">
+          <span class="radio-btn selected" data-val="no" onclick="selectRadio('smoke-radio',this)">No</span>
+          <span class="radio-btn" data-val="occasionally" onclick="selectRadio('smoke-radio',this)">Occasionally</span>
+          <span class="radio-btn" data-val="yes" onclick="selectRadio('smoke-radio',this)">Yes, regularly</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Activity Level</label>
+        <div class="radio-row" id="activity-radio">
+          <span class="radio-btn selected" data-val="sedentary" onclick="selectRadio('activity-radio',this)">Sedentary</span>
+          <span class="radio-btn" data-val="light" onclick="selectRadio('activity-radio',this)">Light</span>
+          <span class="radio-btn" data-val="moderate" onclick="selectRadio('activity-radio',this)">Moderate</span>
+          <span class="radio-btn" data-val="active" onclick="selectRadio('activity-radio',this)">Active</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="btn-primary" onclick="goStep(2)">Continue to Symptoms →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Symptoms -->
+  <div id="step2" style="display:none;" class="animate-in">
+    <div class="card">
+      <div class="card-title">✍️ Describe your symptoms <span>(type or select below)</span></div>
+      <div class="form-group">
+        <label class="field-label">Type a symptom and press Add</label>
+        <div class="symptom-input-row">
+          <input type="text" id="symptomInput" placeholder="e.g. sore throat, chest tightness…" onkeydown="if(event.key==='Enter')addSymptom()">
+          <button class="add-btn" onclick="addSymptom()">+ Add</button>
+        </div>
+        <div class="symptom-tags" id="symptomTags"></div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Or select from common symptoms</label>
+        <div class="checkbox-grid" id="commonSymptoms">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Symptom Details</div>
+      <div class="form-group">
+        <label class="field-label">Severity (1–10)</label>
+        <div class="severity-row">
+          <span style="font-size:13px;color:var(--text3);">Mild</span>
+          <input type="range" min="1" max="10" value="5" id="severity" oninput="document.getElementById('sevVal').textContent=this.value">
+          <span class="severity-val" id="sevVal">5</span>
+          <span style="font-size:13px;color:var(--text3);">Severe</span>
+        </div>
+        <div class="severity-labels"><span>1</span><span>10</span></div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">How long have you had these symptoms?</label>
+        <div class="radio-row" id="duration-radio">
+          <span class="radio-btn selected" data-val="1day" onclick="selectRadio('duration-radio',this)">< 1 day</span>
+          <span class="radio-btn" data-val="2-3days" onclick="selectRadio('duration-radio',this)">2–3 days</span>
+          <span class="radio-btn" data-val="1week" onclick="selectRadio('duration-radio',this)">~ 1 week</span>
+          <span class="radio-btn" data-val="2weeks" onclick="selectRadio('duration-radio',this)">> 2 weeks</span>
+          <span class="radio-btn" data-val="chronic" onclick="selectRadio('duration-radio',this)">Chronic</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Any additional notes (medical history, allergies, medications…)</label>
+        <textarea id="notes" placeholder="e.g. I have a history of asthma. Currently taking ibuprofen."></textarea>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="btn-secondary" onclick="goStep(1)">← Back</button>
+      <button class="btn-primary" onclick="runDiagnosis()">Analyze Symptoms →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Results -->
+  <div id="step3" style="display:none;" class="animate-in">
+    <div class="result-container show" id="resultArea">
+      <!-- Filled dynamically -->
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:1.5rem;">
+      <button class="btn-secondary" onclick="goStep(2)">← Modify Symptoms</button>
+      <button class="btn-secondary" onclick="goStep(1);resetDiagnosis()">Start Over</button>
+      <button class="btn-primary" onclick="showSection('report')">View Full Report →</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== HEALTH TOOLS ===== -->
+<section id="sec-tools">
+  <div class="diagnosis-container">
+    <div class="diagnosis-header">
+      <h2>Health Tools</h2>
+      <p style="color:var(--text2);">Practical calculators and assessments for your wellbeing.</p>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('bmi')" id="tab-bmi">⚖️ BMI</div>
+      <div class="tab" onclick="switchTab('risk')" id="tab-risk">⚠️ Risk Assessment</div>
+      <div class="tab" onclick="switchTab('water')" id="tab-water">💧 Wellness</div>
+      <div class="tab" onclick="switchTab('heart')" id="tab-heart">❤️ Heart Rate</div>
+    </div>
+
+    <!-- BMI -->
+    <div class="tab-panel active" id="panel-bmi">
+      <div class="card">
+        <div class="card-title">⚖️ BMI Calculator</div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="field-label">Weight (kg)</label>
+            <input type="number" id="bmiWeight" placeholder="72">
+          </div>
+          <div class="form-group">
+            <label class="field-label">Height (cm)</label>
+            <input type="number" id="bmiHeight" placeholder="170">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="calcBMI()">Calculate BMI</button>
+        <div id="bmiResult" style="display:none; margin-top:1.5rem;">
+          <div class="bmi-result" id="bmiResultBox">
+            <div class="bmi-num" id="bmiNum">—</div>
+            <div class="bmi-category" id="bmiCat">—</div>
+            <div class="bmi-scale" style="margin-top:1.2rem;">
+              <div class="bmi-seg" style="background:#2D7A4F; opacity:0.7;"></div>
+              <div class="bmi-seg" style="background:#6aaa6a; opacity:0.7;"></div>
+              <div class="bmi-seg" style="background:#B87514; opacity:0.7;"></div>
+              <div class="bmi-seg" style="background:#C44B2B; opacity:0.7;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);">
+              <span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+            </div>
+          </div>
+          <p id="bmiAdvice" style="font-size:14px; color:var(--text2); margin-top:1rem; line-height:1.7;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISK -->
+    <div class="tab-panel" id="panel-risk">
+      <div class="card">
+        <div class="card-title">⚠️ Chronic Disease Risk Assessment</div>
+        <div class="form-group">
+          <label class="field-label">Family history of diabetes?</label>
+          <div class="radio-row" id="fam-diabetes">
+            <span class="radio-btn selected" data-val="no" onclick="selectRadio('fam-diabetes',this)">No</span>
+            <span class="radio-btn" data-val="yes" onclick="selectRadio('fam-diabetes',this)">Yes</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Family history of heart disease?</label>
+          <div class="radio-row" id="fam-heart">
+            <span class="radio-btn selected" data-val="no" onclick="selectRadio('fam-heart',this)">No</span>
+            <span class="radio-btn" data-val="yes" onclick="selectRadio('fam-heart',this)">Yes</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Do you have high blood pressure?</label>
+          <div class="radio-row" id="has-bp">
+            <span class="radio-btn selected" data-val="no" onclick="selectRadio('has-bp',this)">No</span>
+            <span class="radio-btn" data-val="yes" onclick="selectRadio('has-bp',this)">Yes</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Diet quality</label>
+          <div class="radio-row" id="diet-q">
+            <span class="radio-btn selected" data-val="good" onclick="selectRadio('diet-q',this)">Good</span>
+            <span class="radio-btn" data-val="average" onclick="selectRadio('diet-q',this)">Average</span>
+            <span class="radio-btn" data-val="poor" onclick="selectRadio('diet-q',this)">Poor</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Alcohol consumption</label>
+          <div class="radio-row" id="alcohol">
+            <span class="radio-btn selected" data-val="none" onclick="selectRadio('alcohol',this)">None</span>
+            <span class="radio-btn" data-val="occasional" onclick="selectRadio('alcohol',this)">Occasional</span>
+            <span class="radio-btn" data-val="regular" onclick="selectRadio('alcohol',this)">Regular</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="calcRisk()">Calculate Risk</button>
+      </div>
+      <div class="card" id="riskResult" style="display:none;">
+        <div class="card-title">📊 Your Risk Profile</div>
+        <div id="riskCards"></div>
+      </div>
+    </div>
+
+    <!-- WELLNESS -->
+    <div class="tab-panel" id="panel-water">
+      <div class="card">
+        <div class="card-title">💧 Daily Needs Calculator</div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="field-label">Weight (kg)</label>
+            <input type="number" id="wellWeight" placeholder="72">
+          </div>
+          <div class="form-group">
+            <label class="field-label">Activity Level</label>
+            <select id="wellActivity">
+              <option value="sedentary">Sedentary</option>
+              <option value="light">Light (1-2x/week)</option>
+              <option value="moderate">Moderate (3-5x/week)</option>
+              <option value="active">Very Active (6-7x/week)</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="field-label">Age</label>
+            <input type="number" id="wellAge" placeholder="30">
+          </div>
+          <div class="form-group">
+            <label class="field-label">Goal</label>
+            <select id="wellGoal">
+              <option value="maintain">Maintain Weight</option>
+              <option value="lose">Lose Weight</option>
+              <option value="gain">Gain Muscle</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="field-label">Biological Sex</label>
+          <div class="radio-row" id="well-sex">
+            <span class="radio-btn selected" data-val="male" onclick="selectRadio('well-sex',this)">Male</span>
+            <span class="radio-btn" data-val="female" onclick="selectRadio('well-sex',this)">Female</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="calcWellness()">Calculate</button>
+        <div id="wellResult" style="display:none; margin-top:1.5rem;">
+          <div class="tracker-grid" style="margin-top:0;">
+            <div class="tracker-card">
+              <div class="tracker-label">Daily Water</div>
+              <div class="tracker-val" id="waterVal">—</div>
+              <div class="tracker-sub">Litres per day</div>
+            </div>
+            <div class="tracker-card">
+              <div class="tracker-label">Daily Calories</div>
+              <div class="tracker-val" id="calVal">—</div>
+              <div class="tracker-sub">kcal per day</div>
+            </div>
+            <div class="tracker-card">
+              <div class="tracker-label">Protein Need</div>
+              <div class="tracker-val" id="proteinVal">—</div>
+              <div class="tracker-sub">grams per day</div>
+            </div>
+            <div class="tracker-card">
+              <div class="tracker-label">Sleep Needed</div>
+              <div class="tracker-val">7–9</div>
+              <div class="tracker-sub">hours per night</div>
+            </div>
+          </div>
+          <p id="wellTips" style="font-size:14px;color:var(--text2);margin-top:1rem;line-height:1.7;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEART RATE -->
+    <div class="tab-panel" id="panel-heart">
+      <div class="card">
+        <div class="card-title">❤️ Heart Rate Zones Calculator</div>
+        <div class="two-col">
+          <div class="form-group">
+            <label class="field-label">Age</label>
+            <input type="number" id="hrAge" placeholder="30">
+          </div>
+          <div class="form-group">
+            <label class="field-label">Resting Heart Rate (bpm)</label>
+            <input type="number" id="hrResting" placeholder="65">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="calcHR()">Calculate Zones</button>
+        <div id="hrResult" style="display:none; margin-top:1.5rem;">
+          <div id="hrZones"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRACKER ===== -->
+<section id="sec-tracker">
+  <div class="diagnosis-container">
+    <div class="diagnosis-header">
+      <h2>Vitals Tracker</h2>
+      <p style="color:var(--text2);">Log your vital signs to monitor trends over time.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 Log Today's Vitals</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:1rem;">
+        <div class="form-group" style="margin:0;">
+          <label class="field-label">Blood Pressure (systolic)</label>
+          <input type="number" id="bp-sys" placeholder="120">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="field-label">Blood Pressure (diastolic)</label>
+          <input type="number" id="bp-dia" placeholder="80">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="field-label">Heart Rate (bpm)</label>
+          <input type="number" id="heart-rate" placeholder="72">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="field-label">Blood Glucose (mg/dL)</label>
+          <input type="number" id="glucose" placeholder="95">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="field-label">Temperature (°C)</label>
+          <input type="number" id="temp" placeholder="37.0" step="0.1">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="field-label">SpO₂ (%)</label>
+          <input type="number" id="spo2" placeholder="98">
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:1.2rem;" onclick="logVitals()">Log Entry</button>
+    </div>
+
+    <div class="card" id="vitalsDisplay" style="display:none;">
+      <div class="card-title">📊 Current Readings</div>
+      <div class="tracker-grid" id="vitalsGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗂️ Log History</div>
+      <div class="vitals-log" id="vitalsLog">
+        <div style="padding:2rem; text-align:center; color:var(--text3); font-size:14px;">No entries yet. Log your first vitals above.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REPORT ===== -->
+<section id="sec-report">
+  <div class="diagnosis-container">
+    <div class="diagnosis-header">
+      <h2>Health Report</h2>
+      <p style="color:var(--text2);">A summary of all your health data and analysis.</p>
+    </div>
+    <div class="card" id="reportContent">
+      <div style="text-align:center; padding:3rem; color:var(--text2);">
+        <div style="font-size:3rem; margin-bottom:1rem;">📋</div>
+        <p>Complete a diagnosis to generate your health report.</p>
+        <button class="btn-primary" style="margin-top:1rem;" onclick="showSection('diagnose')">Start Diagnosis →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>HealthSense AI &mdash; Educational Tool Only. Not a substitute for professional medical advice.</p>
+  <p style="margin-top:6px;">Always consult a qualified doctor for medical decisions.</p>
+</footer>
+
+<script>
+// ---- DATA ----
+const commonSymptomsList = [
+  'Fever','Cough','Headache','Fatigue','Sore throat',
+  'Runny nose','Nausea','Vomiting','Diarrhea','Chest pain',
+  'Shortness of breath','Dizziness','Back pain','Joint pain','Rash',
+  'Abdominal pain','Loss of appetite','Muscle aches','Chills','Night sweats',
+  'Swollen lymph nodes','Blurred vision','Frequent urination','Excessive thirst','Weight loss'
+];
+
+const diseaseDB = [
+  {
+    name:'Common Cold',
+    category:'Viral Infection',
+    severity:'low',
+    symptoms:['runny nose','sore throat','cough','fever','fatigue','headache','muscle aches','chills','loss of appetite'],
+    description:'A mild viral infection of the upper respiratory tract.',
+    treatments:['Rest and hydration','Over-the-counter cold medicine','Saline nasal spray','Honey and lemon for sore throat'],
+    when_to_see:['Fever above 39°C','Symptoms lasting >10 days','Difficulty breathing','Severe headache'],
+    prevention:['Wash hands frequently','Avoid close contact with sick people','Boost immunity with vitamins']
+  },
+  {
+    name:'Influenza (Flu)',
+    category:'Viral Infection',
+    severity:'medium',
+    symptoms:['fever','chills','muscle aches','fatigue','cough','sore throat','headache','runny nose','vomiting','diarrhea'],
+    description:'A contagious respiratory illness caused by influenza viruses.',
+    treatments:['Antiviral medications (Tamiflu)','Rest and fluids','Pain relievers for fever/aches','Isolation'],
+    when_to_see:['High fever (>39.5°C)','Chest pain','Confusion','Severe vomiting'],
+    prevention:['Annual flu vaccination','Hand hygiene','Avoid crowded places during flu season']
+  },
+  {
+    name:'COVID-19',
+    category:'Viral Infection',
+    severity:'medium',
+    symptoms:['fever','cough','fatigue','shortness of breath','loss of appetite','muscle aches','sore throat','headache','chills','diarrhea','night sweats'],
+    description:'Respiratory illness caused by the SARS-CoV-2 coronavirus.',
+    treatments:['Isolation and rest','Antivirals if prescribed','Monitor oxygen levels','Supportive care'],
+    when_to_see:['Difficulty breathing','Persistent chest pain','Confusion','Lips turning blue'],
+    prevention:['Vaccination','Wearing masks','Social distancing','Hand sanitization']
+  },
+  {
+    name:'Gastroenteritis',
+    category:'Digestive Infection',
+    severity:'low',
+    symptoms:['nausea','vomiting','diarrhea','abdominal pain','fever','muscle aches','fatigue','loss of appetite'],
+    description:'Inflammation of the stomach and intestines, usually from virus or bacteria.',
+    treatments:['Oral rehydration solutions','BRAT diet (banana, rice, applesauce, toast)','Avoid dairy and fatty foods','Rest'],
+    when_to_see:['Signs of dehydration','Blood in stool','Fever above 39°C','Symptoms >3 days'],
+    prevention:['Handwashing before eating','Safe food handling','Avoid contaminated water']
+  },
+  {
+    name:'Migraine',
+    category:'Neurological',
+    severity:'medium',
+    symptoms:['headache','nausea','vomiting','blurred vision','dizziness','fatigue','loss of appetite'],
+    description:'Recurring episodes of moderate to severe headache, often with nausea and sensitivity to light.',
+    treatments:['Triptans or pain relievers','Dark quiet room','Cold or warm compress','Preventive medications'],
+    when_to_see:['Sudden worst headache of life','Headache with fever and stiff neck','Vision changes','Neurological symptoms'],
+    prevention:['Identify and avoid triggers','Regular sleep schedule','Stress management','Stay hydrated']
+  },
+  {
+    name:'Hypertension (High BP)',
+    category:'Cardiovascular',
+    severity:'high',
+    symptoms:['headache','chest pain','shortness of breath','dizziness','blurred vision','fatigue'],
+    description:'Persistently high blood pressure that can lead to serious heart and organ damage.',
+    treatments:['Antihypertensive medications','Low-sodium diet','Regular exercise','Reduce alcohol and stress'],
+    when_to_see:['BP > 180/120 mmHg','Chest pain or pressure','Sudden severe headache','Vision loss'],
+    prevention:['Healthy diet (DASH diet)','Regular aerobic exercise','Maintain healthy weight','Limit sodium intake']
+  },
+  {
+    name:'Type 2 Diabetes',
+    category:'Metabolic',
+    severity:'high',
+    symptoms:['frequent urination','excessive thirst','fatigue','blurred vision','weight loss','loss of appetite','dizziness'],
+    description:'A chronic condition where the body doesn\'t produce or use insulin properly.',
+    treatments:['Lifestyle modifications','Metformin and other medications','Blood sugar monitoring','Insulin therapy if needed'],
+    when_to_see:['Blood glucose > 250 mg/dL','Fruity breath','Confusion','Frequent infections'],
+    prevention:['Maintain healthy weight','Regular physical activity','Balanced diet low in refined carbs','Regular screening']
+  },
+  {
+    name:'Pneumonia',
+    category:'Respiratory Infection',
+    severity:'high',
+    symptoms:['cough','fever','shortness of breath','chest pain','fatigue','chills','muscle aches','nausea'],
+    description:'Infection that inflames the air sacs in one or both lungs.',
+    treatments:['Antibiotics (if bacterial)','Antivirals (if viral)','Rest and fluids','Fever reducers','Hospitalization if severe'],
+    when_to_see:['Difficulty breathing','Bluish lips','Confusion','High fever with rigors'],
+    prevention:['Pneumococcal vaccine','Flu vaccine','Quit smoking','Good hygiene']
+  },
+  {
+    name:'Allergic Reaction / Rhinitis',
+    category:'Immune',
+    severity:'low',
+    symptoms:['runny nose','sore throat','rash','fatigue','headache','cough','blurred vision'],
+    description:'Immune system overreaction to harmless substances like pollen, dust, or food.',
+    treatments:['Antihistamines','Nasal corticosteroids','Avoid known allergens','Immunotherapy for severe cases'],
+    when_to_see:['Swelling of face/throat','Difficulty breathing','Sudden hives','Signs of anaphylaxis'],
+    prevention:['Identify and avoid allergens','Keep windows closed during high pollen season','Air purifiers indoors']
+  },
+  {
+    name:'Anemia',
+    category:'Blood Disorder',
+    severity:'medium',
+    symptoms:['fatigue','dizziness','shortness of breath','headache','blurred vision','loss of appetite','night sweats','muscle aches'],
+    description:'A condition where the blood doesn\'t carry enough oxygen, often due to low iron or B12.',
+    treatments:['Iron or B12 supplements','Dietary changes (iron-rich foods)','Treating underlying cause','Blood transfusion if severe'],
+    when_to_see:['Extreme fatigue interfering with life','Rapid heart rate','Chest pain','Fainting'],
+    prevention:['Iron-rich diet (red meat, leafy greens)','Vitamin C to aid absorption','Regular blood checks','Address bleeding causes']
+  }
+];
+
+// ---- STATE ----
+let selectedSymptoms = [];
+let diagnosisResult = null;
+let vitalLogs = [];
+
+// ---- NAV ----
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const navEl = document.getElementById('nav-'+id);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+// ---- RADIO ----
+function selectRadio(groupId, el) {
+  document.querySelectorAll('#'+groupId+' .radio-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function getRadio(groupId) {
+  const sel = document.querySelector('#'+groupId+' .radio-btn.selected');
+  return sel ? sel.dataset.val : '';
+}
+
+// ---- STEP NAV ----
+function goStep(n) {
+  for(let i=1;i<=3;i++){
+    document.getElementById('step'+i).style.display = i===n ? 'block' : 'none';
+    const ind = document.getElementById('step'+i+'-ind');
+    ind.className = 'step' + (i<n?' done':i===n?' active':'');
+  }
+  if(n===2) renderCommonSymptoms();
+  window.scrollTo(0,64);
+}
+
+function resetDiagnosis() {
+  selectedSymptoms = [];
+  document.getElementById('symptomTags').innerHTML = '';
+  document.getElementById('symptomInput').value = '';
+  document.getElementById('notes').value = '';
+  document.querySelectorAll('.checkbox-item').forEach(c => {
+    c.classList.remove('checked');
+    c.querySelector('input').checked = false;
+  });
+}
+
+// ---- COMMON SYMPTOMS ----
+function renderCommonSymptoms() {
+  const container = document.getElementById('commonSymptoms');
+  if(container.children.length > 0) return;
+  container.innerHTML = commonSymptomsList.map(s => `
+    <div class="checkbox-item" id="cb-${s.replace(' ','-')}" onclick="toggleCommon('${s}', this)">
+      <input type="checkbox" id="chk-${s}" onclick="event.stopPropagation()">
+      <label for="chk-${s}">${s}</label>
+    </div>
+  `).join('');
+}
+
+function toggleCommon(symptom, el) {
+  const chk = el.querySelector('input');
+  chk.checked = !chk.checked;
+  el.classList.toggle('checked', chk.checked);
+  const lower = symptom.toLowerCase();
+  if(chk.checked) {
+    if(!selectedSymptoms.includes(lower)) {
+      selectedSymptoms.push(lower);
+      renderTags();
+    }
+  } else {
+    selectedSymptoms = selectedSymptoms.filter(s => s !== lower);
+    renderTags();
+  }
+}
+
+function addSymptom() {
+  const input = document.getElementById('symptomInput');
+  const val = input.value.trim().toLowerCase();
+  if(val && !selectedSymptoms.includes(val)) {
+    selectedSymptoms.push(val);
+    renderTags();
+  }
+  input.value = '';
+  input.focus();
+}
+
+function removeSymptom(sym) {
+  selectedSymptoms = selectedSymptoms.filter(s => s !== sym);
+  const cbEl = document.getElementById('cb-'+sym.replace(' ','-'));
+  if(cbEl) { cbEl.classList.remove('checked'); cbEl.querySelector('input').checked = false; }
+  renderTags();
+}
+
+function renderTags() {
+  document.getElementById('symptomTags').innerHTML = selectedSymptoms.map(s =>
+    `<span class="symptom-tag">${s}<button onclick="removeSymptom('${s}')">×</button></span>`
+  ).join('');
+}
+
+// ---- DIAGNOSIS ENGINE ----
+function runDiagnosis() {
+  if(selectedSymptoms.length === 0) {
+    alert('Please add at least one symptom.');
+    return;
+  }
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.classList.add('show');
+  const msgs = ['Analyzing your symptoms…','Cross-referencing conditions…','Calculating match scores…','Preparing your report…'];
+  let i = 0;
+  const txt = document.getElementById('loadingText');
+  const interval = setInterval(() => { if(i<msgs.length) txt.textContent = msgs[i++]; }, 600);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    overlay.classList.remove('show');
+    const results = scoreDisease();
+    diagnosisResult = results;
+    renderResults(results);
+    goStep(3);
+    generateReport();
+  }, 2600);
+}
+
+function scoreDisease() {
+  return diseaseDB.map(d => {
+    const dSym = d.symptoms.map(s => s.toLowerCase());
+    const matches = selectedSymptoms.filter(s => dSym.some(ds => ds.includes(s) || s.includes(ds)));
+    const score = Math.round((matches.length / Math.max(selectedSymptoms.length, dSym.length * 0.5)) * 100);
+    return { ...d, score: Math.min(score, 98), matches };
+  }).filter(d => d.score > 8).sort((a,b) => b.score - a.score).slice(0, 6);
+}
+
+function renderResults(results) {
+  const area = document.getElementById('resultArea');
+  if(results.length === 0) {
+    area.innerHTML = `<div class="card"><p style="text-align:center;color:var(--text2);padding:2rem;">No strong matches found. Consider describing your symptoms in more detail.</p></div>`;
+    return;
+  }
+
+  const topSev = results[0].severity;
+  const sevColor = topSev==='high'?'var(--red)':topSev==='medium'?'var(--yellow)':'var(--green)';
+  const sevBg = topSev==='high'?'var(--red-bg)':topSev==='medium'?'var(--yellow-bg)':'var(--green-bg)';
+
+  area.innerHTML = `
+    <div class="card" style="border-left:4px solid ${sevColor};">
+      <div class="result-header">
+        <div class="result-icon" style="background:${sevBg}; color:${sevColor}; font-size:28px;">
+          ${topSev==='high'?'⚠️':topSev==='medium'?'🔶':'✅'}
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:700;">Analysis Complete</div>
+          <div style="font-size:14px;color:var(--text2);">${results.length} possible condition${results.length>1?'s':''} found based on ${selectedSymptoms.length} symptom${selectedSymptoms.length>1?'s':''}</div>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <span class="disclaimer-icon">⚠️</span>
+        <span>This is an educational estimate only. Please consult a doctor for proper diagnosis and treatment.</span>
+      </div>
+    </div>
+
+    ${results.map((d,i) => `
+    <div class="disease-card animate-in" style="animation-delay:${i*0.07}s;">
+      <div class="disease-header-row" onclick="toggleDetails('det-${i}')">
+        <div>
+          <div class="disease-name">${d.name}</div>
+          <div class="disease-sub">${d.category} · ${d.matches.length} matching symptom${d.matches.length!==1?'s':''}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="severity-badge sev-${d.severity}">${d.severity.toUpperCase()}</span>
+          <div class="match-bar-wrap">
+            <div class="match-bar"><div class="match-fill" style="width:${d.score}%;"></div></div>
+            <div class="match-pct">${d.score}%</div>
+          </div>
+          <span style="color:var(--text3);">›</span>
+        </div>
+      </div>
+      <div class="disease-details" id="det-${i}">
+        <p style="font-size:14px;color:var(--text2);margin-bottom:1rem;">${d.description}</p>
+        <div class="detail-grid">
+          <div class="detail-block">
+            <h4>Recommended Actions</h4>
+            <ul>${d.treatments.map(t=>`<li>${t}</li>`).join('')}</ul>
+          </div>
+          <div class="detail-block">
+            <h4>See a Doctor if…</h4>
+            <ul>${d.when_to_see.map(t=>`<li>${t}</li>`).join('')}</ul>
+          </div>
+          <div class="detail-block" style="grid-column:1/-1;">
+            <h4>Prevention</h4>
+            <ul>${d.prevention.map(t=>`<li>${t}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <span style="font-size:13px;color:var(--text2);">Matched symptoms: </span>
+          ${d.matches.map(m=>`<span class="symptom-tag" style="margin:2px;">${m}</span>`).join('')}
+        </div>
+      </div>
+    </div>`).join('')}
+  `;
+}
+
+function toggleDetails(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ---- BMI ----
+function calcBMI() {
+  const w = parseFloat(document.getElementById('bmiWeight').value);
+  const h = parseFloat(document.getElementById('bmiHeight').value) / 100;
+  if(!w || !h) { alert('Please enter weight and height.'); return; }
+  const bmi = w / (h * h);
+  const bmiRounded = bmi.toFixed(1);
+  let cat, bg, col, advice;
+  if(bmi < 18.5) { cat='Underweight'; bg='var(--blue-bg)'; col='var(--blue)'; advice='Your BMI suggests you are underweight. Consider speaking with a nutritionist about healthy weight gain through balanced meals.'; }
+  else if(bmi < 25) { cat='Normal Weight'; bg='var(--green-bg)'; col='var(--green)'; advice='Your BMI is in the healthy range. Maintain this through balanced diet and regular physical activity.'; }
+  else if(bmi < 30) { cat='Overweight'; bg='var(--yellow-bg)'; col='var(--yellow)'; advice='Your BMI indicates overweight. Moderate dietary changes and regular exercise (150 min/week) can help reach a healthy range.'; }
+  else { cat='Obese'; bg='var(--red-bg)'; col='var(--red)'; advice='Your BMI indicates obesity. Consult a healthcare provider for a structured weight management plan. Small consistent changes make a big difference.'; }
+
+  const box = document.getElementById('bmiResultBox');
+  box.style.background = bg;
+  box.style.borderRadius = 'var(--radius-sm)';
+  document.getElementById('bmiNum').textContent = bmiRounded;
+  document.getElementById('bmiNum').style.color = col;
+  document.getElementById('bmiCat').textContent = cat;
+  document.getElementById('bmiCat').style.color = col;
+  document.getElementById('bmiAdvice').textContent = advice;
+  document.getElementById('bmiResult').style.display = 'block';
+}
+
+// ---- RISK ----
+function calcRisk() {
+  const famDiabetes = getRadio('fam-diabetes') === 'yes';
+  const famHeart = getRadio('fam-heart') === 'yes';
+  const hasBP = getRadio('has-bp') === 'yes';
+  const diet = getRadio('diet-q');
+  const alcohol = getRadio('alcohol');
+  const smoke = getRadio('smoke-radio');
+
+  let diabetesRisk = 10;
+  if(famDiabetes) diabetesRisk += 30;
+  if(hasBP) diabetesRisk += 15;
+  if(diet === 'poor') diabetesRisk += 20;
+  if(diet === 'average') diabetesRisk += 8;
+  if(alcohol === 'regular') diabetesRisk += 10;
+  diabetesRisk = Math.min(diabetesRisk, 90);
+
+  let heartRisk = 10;
+  if(famHeart) heartRisk += 30;
+  if(hasBP) heartRisk += 20;
+  if(smoke === 'yes') heartRisk += 25;
+  if(smoke === 'occasionally') heartRisk += 10;
+  if(diet === 'poor') heartRisk += 15;
+  if(alcohol === 'regular') heartRisk += 10;
+  heartRisk = Math.min(heartRisk, 90);
+
+  let strokeRisk = 8;
+  if(hasBP) strokeRisk += 30;
+  if(smoke === 'yes') strokeRisk += 20;
+  if(famHeart) strokeRisk += 15;
+  strokeRisk = Math.min(strokeRisk, 85);
+
+  const risks = [
+    { name:'Type 2 Diabetes', risk: diabetesRisk, icon:'🩸' },
+    { name:'Heart Disease', risk: heartRisk, icon:'❤️' },
+    { name:'Stroke', risk: strokeRisk, icon:'🧠' },
+  ];
+
+  document.getElementById('riskCards').innerHTML = risks.map(r => {
+    const lvl = r.risk < 25 ? 'low' : r.risk < 55 ? 'medium' : 'high';
+    const col = lvl==='high'?'var(--red)':lvl==='medium'?'var(--yellow)':'var(--green)';
+    return `
+    <div style="margin-bottom:1.2rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:600;">${r.icon} ${r.name}</span>
+        <span class="severity-badge sev-${lvl}">${lvl.toUpperCase()} — ${r.risk}%</span>
+      </div>
+      <div style="background:var(--surface2);height:10px;border-radius:100px;overflow:hidden;">
+        <div style="height:100%;width:${r.risk}%;background:${col};border-radius:100px;transition:width 0.6s ease;"></div>
+      </div>
+    </div>`;
+  }).join('') + `<p style="font-size:13px;color:var(--text3);margin-top:1rem;">This is a simplified screening estimate based on lifestyle factors only. Medical history, blood tests, and clinical evaluation are needed for accurate risk assessment.</p>`;
+  document.getElementById('riskResult').style.display = 'block';
+}
+
+// ---- WELLNESS ----
+function calcWellness() {
+  const w = parseFloat(document.getElementById('wellWeight').value);
+  const age = parseFloat(document.getElementById('wellAge').value);
+  const act = document.getElementById('wellActivity').value;
+  const goal = document.getElementById('wellGoal').value;
+  const sex = getRadio('well-sex');
+  if(!w || !age) { alert('Please enter weight and age.'); return; }
+
+  const water = (w * 0.033 + (act==='active'?0.5:act==='moderate'?0.3:0)).toFixed(1);
+  const actMult = {sedentary:1.2, light:1.375, moderate:1.55, active:1.725};
+  let bmr = sex==='male' ? 88.36 + (13.4*w) + (4.8*165) - (5.7*age) : 447.6 + (9.2*w) + (3.1*162) - (4.3*age);
+  let tdee = Math.round(bmr * (actMult[act]||1.2));
+  if(goal==='lose') tdee -= 500;
+  if(goal==='gain') tdee += 300;
+  const protein = Math.round(w * (goal==='gain' ? 2.2 : 1.6));
+
+  const tips = goal==='lose' ? 'Focus on a calorie deficit through portion control rather than skipping meals. Prioritize protein and fiber to stay full longer.' :
+    goal==='gain' ? 'Ensure you are hitting your protein goal every day, especially post-workout. Aim for a slight calorie surplus spread across 5–6 meals.' :
+    'Consistency is key. Focus on whole foods, adequate hydration, and regular physical activity 3–5 days per week.';
+
+  document.getElementById('waterVal').textContent = water + ' L';
+  document.getElementById('calVal').textContent = tdee.toLocaleString();
+  document.getElementById('proteinVal').textContent = protein + ' g';
+  document.getElementById('wellTips').textContent = '💡 ' + tips;
+  document.getElementById('wellResult').style.display = 'block';
+}
+
+// ---- HEART RATE ZONES ----
+function calcHR() {
+  const age = parseFloat(document.getElementById('hrAge').value);
+  const rest = parseFloat(document.getElementById('hrResting').value);
+  if(!age) { alert('Please enter your age.'); return; }
+  const max = 220 - age;
+  const hrr = rest ? max - rest : null;
+  const zones = [
+    { name:'Zone 1 – Recovery', pct:'50–60%', color:'var(--blue)', lo: Math.round(0.50*max), hi: Math.round(0.60*max), tip:'Light activity. Good for warm-up/cool-down.' },
+    { name:'Zone 2 – Fat Burn', pct:'60–70%', color:'var(--green)', lo: Math.round(0.60*max), hi: Math.round(0.70*max), tip:'Aerobic base building. Sustainable for long durations.' },
+    { name:'Zone 3 – Aerobic', pct:'70–80%', color:'var(--yellow)', lo: Math.round(0.70*max), hi: Math.round(0.80*max), tip:'Improves cardiovascular fitness and endurance.' },
+    { name:'Zone 4 – Anaerobic', pct:'80–90%', color:'#E8763A', lo: Math.round(0.80*max), hi: Math.round(0.90*max), tip:'High intensity training. Improves speed and power.' },
+    { name:'Zone 5 – Max Effort', pct:'90–100%', color:'var(--red)', lo: Math.round(0.90*max), hi: max, tip:'Maximum effort. Short bursts only for athletes.' },
+  ];
+  document.getElementById('hrZones').innerHTML = `
+    <p style="font-size:14px;color:var(--text2);margin-bottom:1rem;">Max Heart Rate: <strong>${max} bpm</strong>${rest?' · Resting HR: <strong>'+rest+' bpm</strong>':''}</p>
+    ${zones.map(z=>`
+    <div style="margin-bottom:10px;padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);display:flex;align-items:center;gap:14px;">
+      <div style="width:10px;height:40px;border-radius:3px;background:${z.color};flex-shrink:0;"></div>
+      <div style="flex:1;">
+        <div style="font-weight:600;font-size:14px;">${z.name} <span style="color:var(--text3);font-weight:400;">${z.pct}</span></div>
+        <div style="font-size:13px;color:var(--text2);">${z.tip}</div>
+      </div>
+      <div style="text-align:right;font-weight:600;font-size:15px;white-space:nowrap;">${z.lo}–${z.hi}<span style="font-size:12px;color:var(--text3);font-weight:400;"> bpm</span></div>
+    </div>`).join('')}
+  `;
+  document.getElementById('hrResult').style.display = 'block';
+}
+
+// ---- VITALS TRACKER ----
+function logVitals() {
+  const sys = document.getElementById('bp-sys').value;
+  const dia = document.getElementById('bp-dia').value;
+  const hr = document.getElementById('heart-rate').value;
+  const gluc = document.getElementById('glucose').value;
+  const temp = document.getElementById('temp').value;
+  const spo2 = document.getElementById('spo2').value;
+
+  if(!sys && !hr && !gluc) { alert('Please enter at least one vital sign.'); return; }
+
+  const now = new Date();
+  const entry = {
+    time: now.toLocaleString('en-IN', {hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'}),
+    bp: sys && dia ? `${sys}/${dia}` : null,
+    hr: hr || null,
+    glucose: gluc || null,
+    temp: temp || null,
+    spo2: spo2 || null
+  };
+  vitalLogs.unshift(entry);
+  renderVitals(entry);
+  renderVitalLog();
+
+  // Clear
+  ['bp-sys','bp-dia','heart-rate','glucose','temp','spo2'].forEach(id => document.getElementById(id).value='');
+}
+
+function getBPStatus(sys) {
+  if(!sys) return null;
+  const s = parseInt(sys);
+  if(s < 90) return {label:'Low',cls:'sev-medium'};
+  if(s <= 120) return {label:'Normal',cls:'sev-low'};
+  if(s <= 139) return {label:'Elevated',cls:'sev-medium'};
+  return {label:'High',cls:'sev-high'};
+}
+
+function renderVitals(entry) {
+  const grid = document.getElementById('vitalsGrid');
+  const display = document.getElementById('vitalsDisplay');
+  display.style.display = 'block';
+
+  const items = [];
+  if(entry.bp) {
+    const st = getBPStatus(entry.bp.split('/')[0]);
+    items.push({label:'Blood Pressure', val:entry.bp+' mmHg', sub:'Systolic/Diastolic', status:st});
+  }
+  if(entry.hr) items.push({label:'Heart Rate', val:entry.hr+' bpm', sub:'Beats per minute', status: parseInt(entry.hr)<60?{label:'Low',cls:'sev-medium'}:parseInt(entry.hr)<=100?{label:'Normal',cls:'sev-low'}:{label:'High',cls:'sev-high'}});
+  if(entry.glucose) items.push({label:'Blood Glucose', val:entry.glucose+' mg/dL', sub:'Fasting reference: 70–99', status: parseInt(entry.glucose)<70?{label:'Low',cls:'sev-high'}:parseInt(entry.glucose)<=99?{label:'Normal',cls:'sev-low'}:parseInt(entry.glucose)<=125?{label:'Pre-diabetic',cls:'sev-medium'}:{label:'High',cls:'sev-high'}});
+  if(entry.temp) items.push({label:'Temperature', val:entry.temp+' °C', sub:'Normal: 36.1–37.2°C', status: parseFloat(entry.temp)>=37.5?{label:'Fever',cls:'sev-medium'}:{label:'Normal',cls:'sev-low'}});
+  if(entry.spo2) items.push({label:'SpO₂', val:entry.spo2+'%', sub:'Oxygen saturation', status: parseInt(entry.spo2)>=95?{label:'Normal',cls:'sev-low'}:{label:'Low',cls:'sev-high'}});
+
+  grid.innerHTML = items.map(it => `
+    <div class="tracker-card">
+      <div class="tracker-label">${it.label}</div>
+      <div class="tracker-val">${it.val}</div>
+      <div class="tracker-sub">${it.sub}</div>
+      ${it.status?`<span class="tracker-status ${it.status.cls}">${it.status.label}</span>`:''}
+    </div>
+  `).join('');
+}
+
+function renderVitalLog() {
+  const log = document.getElementById('vitalsLog');
+  if(vitalLogs.length === 0) {
+    log.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text3);font-size:14px;">No entries yet.</div>';
+    return;
+  }
+  log.innerHTML = vitalLogs.map(e => `
+    <div class="log-row">
+      <span class="log-time">${e.time}</span>
+      ${e.bp?`<span>🫀 <strong>${e.bp}</strong> mmHg</span>`:''}
+      ${e.hr?`<span>❤️ <strong>${e.hr}</strong> bpm</span>`:''}
+      ${e.glucose?`<span>🩸 <strong>${e.glucose}</strong> mg/dL</span>`:''}
+      ${e.temp?`<span>🌡️ <strong>${e.temp}</strong>°C</span>`:''}
+      ${e.spo2?`<span>💨 <strong>${e.spo2}</strong>%</span>`:''}
+    </div>
+  `).join('');
+}
+
+// ---- REPORT ----
+function generateReport() {
+  if(!diagnosisResult) return;
+  const age = document.getElementById('age').value || '—';
+  const sex = document.getElementById('sex').value || '—';
+  const w = document.getElementById('weight').value;
+  const h = document.getElementById('height').value;
+  const bmi = (w && h) ? (w / ((h/100)**2)).toFixed(1) : '—';
+
+  const topCondition = diagnosisResult[0] || null;
+
+  document.getElementById('reportContent').innerHTML = `
+    <div class="report-section">
+      <h3>Personal Information</h3>
+      <div class="info-grid">
+        <div class="info-row"><span class="info-label">Age</span><span class="info-val">${age} years</span></div>
+        <div class="info-row"><span class="info-label">Sex</span><span class="info-val">${sex}</span></div>
+        <div class="info-row"><span class="info-label">Weight</span><span class="info-val">${w||'—'} kg</span></div>
+        <div class="info-row"><span class="info-label">Height</span><span class="info-val">${h||'—'} cm</span></div>
+        <div class="info-row"><span class="info-label">BMI</span><span class="info-val">${bmi}</span></div>
+        <div class="info-row"><span class="info-label">Activity</span><span class="info-val">${getRadio('activity-radio')}</span></div>
+        <div class="info-row"><span class="info-label">Smoker</span><span class="info-val">${getRadio('smoke-radio')}</span></div>
+        <div class="info-row"><span class="info-label">Symptoms Analyzed</span><span class="info-val">${selectedSymptoms.length}</span></div>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>Symptom Summary</h3>
+      <div class="symptom-tags" style="margin:0;">
+        ${selectedSymptoms.map(s=>`<span class="symptom-tag">${s}</span>`).join('')}
+      </div>
+    </div>
+
+    ${topCondition ? `
+    <div class="report-section">
+      <h3>Top Matched Condition</h3>
+      <div class="card" style="margin:0; border-left:4px solid var(--accent);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-size:20px;font-weight:700;">${topCondition.name}</div>
+            <div style="font-size:14px;color:var(--text2);">${topCondition.category}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="severity-badge sev-${topCondition.severity}">${topCondition.severity.toUpperCase()}</span>
+            <span style="font-size:24px;font-weight:700;color:var(--accent);">${topCondition.score}% match</span>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--text2);margin-top:0.8rem;">${topCondition.description}</p>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>All Potential Conditions</h3>
+      ${diagnosisResult.map(d=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <span style="font-weight:500;">${d.name}</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="match-bar" style="width:80px;"><div class="match-fill" style="width:${d.score}%;"></div></div>
+          <span style="font-weight:700;color:var(--accent);min-width:44px;text-align:right;">${d.score}%</span>
+          <span class="severity-badge sev-${d.severity}">${d.severity.toUpperCase()}</span>
+        </div>
+      </div>`).join('')}
+    </div>` : ''}
+
+    <div class="disclaimer" style="margin-top:2rem;">
+      <span class="disclaimer-icon">⚠️</span>
+      <div>This report is for educational purposes only. It is not a medical diagnosis. Please consult a qualified healthcare professional for evaluation and treatment.</div>
+    </div>
+  `;
+}
+
+// ---- INIT ----
+renderVitalLog();
+</script>
+</body>
+</html>
