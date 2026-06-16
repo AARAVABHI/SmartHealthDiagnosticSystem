@@ -5,14 +5,14 @@ const app = express();
 // Serve static files from the current directory
 app.use(express.static(path.join(__dirname)));
 
-// Fallback route to serve shds.html for root path
+// Fallback route to serve index.html for root path
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "shds.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 // For any other routes, also serve the HTML
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "shds.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 const PORT = process.env.PORT || 3000;
